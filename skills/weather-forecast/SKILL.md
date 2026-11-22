@@ -1,9 +1,10 @@
 ---
 name: weather-forecast
 description: "Fetches weather data and presents it to the user as a short, human-readable weather report."
-purpose: "Test and demonstrate the AI's ability to fetch and process data."
-tags: ai-self-test
-version: 1.0.0
+metadata:
+  purpose: "Test and demonstrate the AI's ability to fetch and process data."
+  tags: ai-self-test
+  version: 1.0.0
 ---
 
 # weather-report
@@ -50,6 +51,7 @@ version: 1.0.0
    - `weathercode` — used to derive the sunny/overcast/variable condition (see step 5)
 
    Example call (via terminal):
+
    ```bash
    curl -s "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,rain_sum,snowfall_sum,weathercode&timezone=auto&forecast_days=2"
    ```
@@ -79,6 +81,6 @@ version: 1.0.0
 
 - Never fabricate weather data — always fetch it from Open-Meteo before answering.
 - Never fabricate or silently assume a location either. Only use an unstated location if it can be reasonably estimated from real context clues (see step 1); otherwise ask the user first.
-- If the location can not be resolved (geocoding returns no results), say so and ask the user for a more specific place name or coordinates.
+- If the location cannot be resolved (geocoding returns no results), say so and ask the user for a more specific place name or coordinates.
 - For requests beyond Open-Meteo's reliable forecast horizon (~16 days) or for historical data, tell the user this is out of scope rather than presenting speculative numbers as fact.
 - Keep the report short and conversational; do not dump raw API JSON at the user.
