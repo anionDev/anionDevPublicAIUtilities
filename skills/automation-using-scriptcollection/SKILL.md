@@ -51,7 +51,7 @@ The whole build-pipeline is implemented as python-scripts at defined locations i
 
 All of these scripts are runnable unattended on every developer-machine, they exit with 0 on success and with a non-zero exit-code on failure. Running the whole pipeline is idempotent: it must not change any not-git-ignored file.
 
-Because these scripts only delegate to ScriptCollection, a change of the pipeline-behaviour usually does not belong into the repository but into ScriptCollection itself.
+Because these scripts only delegate to ScriptCollection, a change of the pipeline-behavior usually does not belong in the repository but in ScriptCollection itself.
 
 ## Build the codeunits
 
@@ -83,7 +83,7 @@ Some files of a repository are not maintained by hand but are derived from anoth
 |---|---|---|
 | `<repository>/Taskfile.yml` | `<repository>/<projectname>.code-workspace` | To add or change a task, change the `tasks`-section of the workspace-file. |
 | The skill-folders of the other agents | `<repository>/.agents/skills` | See below. |
-| The diagrams which are based on plantuml | the corresponding `.puml`-files | The generated diagrams are always regenerated, so a change belongs into the `.puml`-file. |
+| The diagrams which are based on plantuml | the corresponding `.puml`-files | The generated diagrams are always regenerated, so a change belongs in the `.puml`-file. |
 | The codeunits-overview-diagram | the codeunits and their dependencies | |
 
 Additionally the line-endings of all text- and sourcecode-files are normalized to **LF**. Do not commit files with CRLF-line-endings: they are changed back, which shows up as a difference nobody made.
@@ -92,7 +92,7 @@ Additionally the line-endings of all text- and sourcecode-files are normalized t
 
 - The folder `<repository>/.agents/skills` is the **single source of truth** for the skills of a repository. Every skill which belongs to the repository is created and changed there.
 - The skill-folders of the other agents are **synchronized from it automatically**. Never edit a skill in one of those folders: the change is lost as soon as the codeunits are built again.
-- The exception are the **openspec-skills**: they are managed by openspec itself, so they are neither written nor changed by hand.
+- The exceptions are the **openspec-skills**: they are managed by openspec itself, so they are neither written nor changed by hand.
 
 ## Tasks
 
@@ -221,7 +221,7 @@ Running `scbuildcodeunits` in parallel on multiple repositories might result in 
 
 # Find out what a function really does
 
-This document describes what the automations are for, not how they are implemented. Whenever the exact behaviour of a command or of a function matters — which arguments it really accepts, in which order it does its steps, which files it touches, under which condition it fails — do not guess it and do not derive it from its name: **read its source-code** at https://github.com/anionDevelopment/ScriptCollection (mirror: https://github.com/anionDev/ScriptCollection).
+This document describes what the automations are for, not how they are implemented. Whenever the exact behavior of a command or of a function matters — which arguments it really accepts, in which order it does its steps, which files it touches, under which condition it fails — do not guess it and do not derive it from its name: **read its source-code** at https://github.com/anionDevelopment/ScriptCollection (mirror: https://github.com/anionDev/ScriptCollection).
 
 Where to look:
 
@@ -229,12 +229,12 @@ Where to look:
 - `ScriptCollection/TFCPS/` contains the pipeline-logic which the scripts of a codeunit delegate to (per codeunit-type in the subfolders, for example `TFCPS/DotNet` and `TFCPS/NodeJS`).
 - `ScriptCollection/ScriptCollectionCore.py` and `ScriptCollection/GeneralUtilities.py` contain the general-purpose-functions which the rest uses.
 
-The installed package contains the same python-files, so reading them locally (in the `site-packages`-folder of the used python-installation) is usually faster than looking them up in the repository — but be aware that the installed version can be older than the repository, which matters exactly when a behaviour was changed recently.
+The installed package contains the same python-files, so reading them locally (in the `site-packages`-folder of the used python-installation) is usually faster than looking them up in the repository — but be aware that the installed version can be older than the repository, which matters exactly when a behavior was changed recently.
 
-If the behaviour turns out to be wrong or missing, the fix belongs into the ScriptCollection-repository (see the hints below).
+If the behavior turns out to be wrong or missing, the fix belongs in the ScriptCollection-repository (see the hints below).
 
 # Hints
 
-- Do not implement automation-logic redundantly in a repository if ScriptCollection already provides it. If something is missing or wrong in the automation, the fix usually belongs into the ScriptCollection-repository, not into the repository in which the problem was noticed.
+- Do not implement automation-logic redundantly in a repository if ScriptCollection already provides it. If something is missing or wrong in the automation, the fix usually belongs in the ScriptCollection-repository, not in the repository in which the problem was noticed.
 - Do not edit generated files (`Taskfile.yml`, generated diagrams, generated references, the synchronized skill-folders) manually. Change their source and regenerate them. See "Files which are generated and synchronized automatically".
 - Never bypass a failing script (for example by lowering the code-coverage-threshold or by regenerating baselines) without having understood the failure first.

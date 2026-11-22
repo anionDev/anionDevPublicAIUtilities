@@ -44,7 +44,7 @@ Before writing:
   build scripts.
 - **If the repository defines rules or scripts for documentation, follow them.** For repositories
   using the common project structure, documentation lives in the defined folders and the
-  documentation build is part of `scbuildcodeunit` — see the `work-with-common-project-structure`
+  documentation build is part of `scbuildcodeunits` — see the `work-with-common-project-structure`
   skill.
 - Detect and keep the existing conventions: language (do not mix languages — match what the
   repository already uses), doc-comment style (XML-doc, JSDoc, docstrings), heading structure,
@@ -92,7 +92,7 @@ far as it applies to this repository:
 - **Configuration** — the relevant options, their defaults and their effect; secrets handling
   described without ever containing a real secret.
 - **Building, testing and releasing** — the repository's own commands (for the common project
-  structure: `scbuildcodeunit`).
+  structure: `scbuildcodeunits`).
 - **Project structure** — a short map of the top-level directories, if the layout is not obvious.
 - **Contributing** — branch/commit conventions, review expectations, what must pass before a change
   is accepted. May be a link to a separate file.
@@ -153,7 +153,7 @@ Duplicated documentation diverges — always.
 - Re-run the verifiable instructions after editing (Step 2 again, on the new text): every command
   in the readme must have been executed or at least confirmed to exist.
 - Where the repository builds its documentation, run that build (common project structure:
-  `scbuildcodeunit`) and make sure it passes.
+  `scbuildcodeunits`) and make sure it passes.
 - Check that all links, including the new ones, resolve.
 - Report: what was added, what was corrected, what was deleted and why, and every open question
   where the intent could not be determined.

@@ -37,7 +37,7 @@ Never invent a test style. Find the existing one:
   Reuse them instead of writing new ad-hoc setup. Repositories following the common project
   structure often have a dedicated `TestUtilities` area — check it first.
 - **If the repository defines rules or scripts for tests, follow them.** For repositories using the
-  common project structure, the test run is part of `scbuildcodeunit` — see the
+  common project structure, the test run is part of `scbuildcodeunits` — see the
   `work-with-common-project-structure` skill.
 
 A test that is technically correct but stylistically foreign to the repository is a maintenance
@@ -139,7 +139,7 @@ that passes with the check deleted is theater.
 
 ## Step 6 — Run the tests and make sure the suite is green
 
-- Run the repository's own test command (for the common project structure: `scbuildcodeunit`; exit
+- Run the repository's own test command (for the common project structure: `scbuildcodeunits`; exit
   code 0 means fine, non-zero means read the output).
 - Run the **whole** suite, not just the new tests: new tests can break existing ones through shared
   state, and a pre-existing failure must be reported, not inherited silently.

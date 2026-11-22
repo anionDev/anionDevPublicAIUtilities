@@ -37,7 +37,7 @@ Consequently, when a codeunit needs something new from another one: declare the 
 
 The common project structure defines that the whole build-pipeline is implemented as python-scripts at defined locations inside the codeunit (`<codeunit>/Other/CommonTasks.py`, `<codeunit>/Other/UpdateDependencies.py`, `<codeunit>/Other/QualityCheck/Linting.py`, `<codeunit>/Other/QualityCheck/RunTestcases.py`, `<codeunit>/Other/Reference/GenerateReference.py`, `<codeunit>/Other/Build/Build.py` and optionally `<codeunit>/Other/OnBuildingFinished.py`).
 
-**These scripts have to be python-scripts**, at exactly these paths and with exactly these names. That is what makes it possible to run the pipeline of any such repository without knowing anything about the technology of the codeunit: a dotnet-codeunit, a node-codeunit and an image-definition are all built by calling the same file-names. Do not replace one of them by a shell-script, a batch-file or a task of another tool, and do not move the logic into such a file which the python-script only calls: whatever the script needs to do belongs into the script (or into the automation-package behind it).
+**These scripts have to be python-scripts**, at exactly these paths and with exactly these names. That is what makes it possible to run the pipeline of any such repository without knowing anything about the technology of the codeunit: a dotnet-codeunit, a node-codeunit and an image-definition are all built by calling the same file-names. Do not replace one of them by a shell-script, a batch-file or a task of another tool, and do not move the logic into such a file which the python-script only calls: whatever the script needs to do belongs in the script (or in the automation-package behind it).
 
 All of these scripts are runnable unattended on every developer-machine, they exit with 0 on success and with a non-zero exit-code on failure. Running the whole pipeline is idempotent: it must not change any not-git-ignored file.
 
@@ -46,7 +46,7 @@ All of these scripts are runnable unattended on every developer-machine, they ex
 The update of the dependencies exists on two levels, and both of them are optional:
 
 - `<repository>/Other/UpdateDependencies.py` updates the things which belong to the repository as a whole, so everything which lives in `<repository>/Other` and not in a codeunit.
-- `<codeunit>/Other/UpdateDependencies.py` updates the dependencies of one codeunit. Everything which is specific to a codeunit belongs here and not into the script of the repository. Whether a codeunit has one at all is stated in its `codeunit.xml` (`properties/@codeunithasupdatabledependencies`); dependencies which are deliberately not updated are listed in `properties/updatesettings/ignoreddependencies`.
+- `<codeunit>/Other/UpdateDependencies.py` updates the dependencies of one codeunit. Everything which is specific to a codeunit belongs here and not in the script of the repository. Whether a codeunit has one at all is stated in its `codeunit.xml` (`properties/@codeunithasupdatabledependencies`); dependencies which are deliberately not updated are listed in `properties/updatesettings/ignoreddependencies`.
 
 The common project structure only defines **which** scripts must exist and **what** they must do, not **how** they are implemented. The usual implementation is the `ScriptCollection`-package (see https://github.com/anionDevelopment/ScriptCollection): in that case the scripts in the repository are only thin wrappers which delegate to ScriptCollection, so the actual logic is not duplicated in the repository.
 
@@ -104,7 +104,7 @@ If the pipeline-command exits with 0 then everything is fine. If it exits with a
 ## Changelog
 
 The changelog is always located in `<repository>\Other\Resources\Changelog`.
-When you change something then then always update the changelog accordingly.
+When you change something then always update the changelog accordingly.
 To find the correct changelog-file: Query the current project version. In repositories which use ScriptCollection this is done with `scshowprojectversion` (note that `scshowversion` shows the version of ScriptCollection itself, not the version of the project).
 It is important to determine the version after implementing the changes, not before it.
 The changelog-filename in the changelog-folder is then `v<version>.md`, where `<version>` is the determined version.
