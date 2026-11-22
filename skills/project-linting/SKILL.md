@@ -28,3 +28,4 @@ Do the following things in this repository (not in the submodules).
 - Use the `mailmap-cleanup`-skill.
 - If dependencies from PyPI are used then ensure that the required versions are pinned to a minimal version using ">=".
 - If dependencies from NuGet are used then ensure that the used dependencies are pinned to a fix version.
+- If the repository uses the common-project-structure-using-scriptcollection then fix warnings which are raised by `sclinting`.
