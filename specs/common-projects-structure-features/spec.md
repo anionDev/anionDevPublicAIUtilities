@@ -2,26 +2,21 @@
 
 ## Purpose
 
-Every product maintains a single list of the features which a user can expect from it. This list is the one place which answers,
-from the perspective of a user and not of the source-code, what the product can do and what it can not do yet.
+Every product maintains a single list of the features which a user can expect from it.
+This list is the one place which answers, from the perspective of a user and not of the source-code, what the product can do and what it cannot do yet.
 
-A feature-list is only useful if it is complete and if it is honest: it has to contain every feature which a user can observe,
-including the features which are planned but not implemented yet, and the stated availability of every feature has to be the one
-which the source-code of the current branch actually provides. A list which silently drops a planned feature stops being an
-overview of what is planned, and a list whose availability does not follow the source-code misleads the reader about what the
-product can do.
+A feature-list is only useful if it is complete and if it is honest: it has to contain every feature which a user can observe, including the features which are planned but not implemented yet, and the stated availability of every feature has to be the one which the source-code of the current branch actually provides.
+A list which silently drops a planned feature stops being an overview of what is planned, and a list whose availability does not follow the source-code misleads the reader about what the product can do.
 
-This specification is product-agnostic: it defines the location, the structure and the meaning of the feature-list and the rules
-which keep it complete and honest, without naming any concrete feature or product. It can be used unchanged in any product which
-follows the common project structure.
+This specification is product-agnostic: it defines the location, the structure and the meaning of the feature-list and the rules which keep it complete and honest, without naming any concrete feature or product.
+It can be used unchanged in any product which follows the common project structure.
 
 ## Requirements
 
 ### Requirement: The product has a feature-list in a fixed place
 
-The product SHALL contain a section `## Features` in `Other/Reference/Reference.md` which holds exactly one table that is the
-complete list of the features which a user can expect from the product. Other documents MAY give a shorter overview of features,
-but this table SHALL be the one which is complete and which the other overviews agree with.
+The product SHALL contain a section `## Features` in `Other/Reference/Reference.md` which holds exactly one table that is the complete list of the features which a user can expect from the product.
+Other documents MAY give a shorter overview of features, but this table SHALL be the one which is complete and which the other overviews agree with.
 
 #### Scenario: The complete feature-list is requested
 
@@ -42,28 +37,28 @@ but this table SHALL be the one which is complete and which the other overviews 
 
 The table MUST have exactly the following columns in this order, with exactly these column-names:
 
-- `id`: the id of the feature.
-- `state`: the availability of the feature.
-- `description`: what the feature is, described from the perspective of a user.
+- `Id`: the id of the feature.
+- `State`: the availability of the feature.
+- `Description`: what the feature is, described from the perspective of a user.
 
 No further column SHALL be added to the table.
 
 #### Scenario: The table is written
 
 - **WHEN** the feature-table is created or a row is added
-- **THEN** the table has exactly the columns `id`, `state` and `description` in this order and no other column
+- **THEN** the table has exactly the columns `Id`, `State` and `Description` in this order and no other column
 
 #### Scenario: Further information exists for a feature
 
-- **WHEN** there is further information about a feature which does not fit into `id`, `state` or `description`
+- **WHEN** there is further information about a feature which does not fit into `Id`, `State` or `Description`
 - **THEN** it is not added as a further column but is placed where it belongs (for example in the technical documentation),
   because the feature-table keeps exactly these three columns
 
 ### Requirement: The id of a feature has a fixed form
 
-Every feature MUST have an id of the form `feat-<ascending number>`. The number MUST be written without leading zeros (for
-example `feat-1` or `feat-12`, but not `feat-01`) and MUST be ascending. An id MUST never be reused for another feature, not even
-after a feature was removed.
+Every feature MUST have an id of the form `feat-<ascending number>`.
+The number MUST be written without leading zeros (for example `feat-1` or `feat-12`, but not `feat-01`) and MUST be ascending.
+An id MUST never be reused for another feature, not even after a feature was removed.
 
 #### Scenario: A new feature is added
 
@@ -77,10 +72,10 @@ after a feature was removed.
 
 ### Requirement: The state of a feature has a fixed set of values
 
-The column `state` of every feature MUST have exactly one of the following values and no other value:
+The column `State` of every feature MUST have exactly one of the following values and no other value:
 
 - `available`: a user can use the feature in the current state of the product.
-- `unavailable`: a user can not use the feature yet in the current state of the product.
+- `unavailable`: a user cannot use the feature yet in the current state of the product.
 
 #### Scenario: A state outside the set is written
 
@@ -89,9 +84,8 @@ The column `state` of every feature MUST have exactly one of the following value
 
 ### Requirement: The feature-list contains every user-facing feature
 
-Every feature which a user can observe or expect from the product SHALL have a row in the table, judged from the perspective of a
-user and not from the structure of the source-code. A feature which is planned but not implemented yet SHALL stay in the list
-with the state `unavailable` instead of being left out, so that the list is also an overview of what is planned.
+Every feature which a user can observe or expect from the product SHALL have a row in the table, judged from the perspective of a user and not from the structure of the source-code.
+A feature which is planned but not implemented yet SHALL stay in the list with the state `unavailable` instead of being left out, so that the list is also an overview of what is planned.
 
 #### Scenario: A feature exists but is not listed
 
@@ -100,20 +94,19 @@ with the state `unavailable` instead of being left out, so that the list is also
 
 #### Scenario: A feature is planned
 
-- **WHEN** a feature is planned for the product but a user can not use it yet
+- **WHEN** a feature is planned for the product but a user cannot use it yet
 - **THEN** it is listed as a row with the state `unavailable` and is not left out
 
 #### Scenario: An entry is not a user-facing feature
 
-- **WHEN** a row describes an internal detail which a user can not observe instead of a feature which a user can expect
+- **WHEN** a row describes an internal detail which a user cannot observe instead of a feature which a user can expect
 - **THEN** it does not belong into this table and is removed or moved to the technical documentation
 
 ### Requirement: The state of a feature reflects the current state of the source-code
 
-The `state` of every feature SHALL be the one which the source-code of the current branch implements, determined by checking the
-source-code itself and not the documentation or comments. A feature is `available` if and only if a user can actually use it in
-the current state of the source-code; otherwise it is `unavailable`. A feature whose availability changed SHALL have its `state`
-corrected, and it SHALL NOT be removed from the table because of such a change.
+The `State` of every feature SHALL be the one which the source-code of the current branch implements, determined by checking the source-code itself and not the documentation or comments.
+A feature is `available` if and only if a user can actually use it in the current state of the source-code; otherwise it is `unavailable`.
+A feature whose availability changed SHALL have its `State` corrected, and it SHALL NOT be removed from the table because of such a change.
 
 #### Scenario: A feature became usable
 
