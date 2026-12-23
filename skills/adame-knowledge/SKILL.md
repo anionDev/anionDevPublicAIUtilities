@@ -1,10 +1,10 @@
 ---
 name: adame-knowledge
-description: Gives information about how to use adame and how to use an adame-repository.
+description: Gives information about how to use the tool "adame" and how to work with an adame-repository.
 metadata:
   purpose: server-maintenance
   tags: server-management
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Skill adame-knowledge
@@ -106,3 +106,4 @@ All take `--configurationfile <path to Adame.configuration>`:
 - Do not edit files marked as generated above.
 - Use explicitly pinned image-versions in `docker-compose.yml` (no `latest`).
 - Known open issues of Adame (for example missing restore of file-metadata, IDS-rules commented out, `start` reporting success even on failure) are documented in `Adame/Other/Reference/ReferenceContent/Hints.md` in Adame-source-repository. Fix such issues in Adame-repository itself, not by workarounds in Adame-managed repository.
+- An "Adame maintenance loop" is when running `adame startadvanced` on a adame-app-repository (does not matter if the containers are already running or not). The maintenance loop has the goal to stop the app, do a clean commit in the sense of "save-current-state" and ensure it is running after that.
