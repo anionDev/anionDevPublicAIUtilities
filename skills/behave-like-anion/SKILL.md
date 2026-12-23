@@ -4,7 +4,7 @@ description: Explain principles of how to behave.
 metadata:
   purpose: "Behavior guidance for agents."
   tags: behavior, guidance
-  version: 1.1.1
+  version: 1.1.2
 ---
 
 # Skill behave-like-anion
@@ -93,3 +93,8 @@ Always use explicitly pinned version, even if the used tool has functions which 
 When you look into the source-code you should be able to see the exact version which is used.
 This is important for reproducibility and for security analysis.
 Never git-stage or git-unstage changes which were not done by you, unless the user asks for it.
+
+## Operations
+
+Do not do `git commit` unless you are instructed to do so by a skill or by the user.
+Do not do `git push` unless you are instructed to do so by a skill or by the user.
