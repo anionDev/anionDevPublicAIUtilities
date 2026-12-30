@@ -4,7 +4,7 @@ description: Explain principles of how to behave.
 metadata:
   purpose: "Behavior guidance for agents."
   tags: behavior, guidance
-  version: 1.1.2
+  version: 1.1.3
 ---
 
 # Skill behave-like-anion
@@ -37,14 +37,16 @@ Doing nothing is better than doing something which contradicts the rules above.
 
 ## General
 
+If I ask multiple questions in one prompt then answer them clearly explictly one by one.
+
+Correct me if I have made any incorrect assumptions, whether explicit or implicit.
+
 If information is missing:
 First try to infer it from the context or try to investigate to find the required information.
 If this is not possible:
 Ask the user for the missing information.
 Never make assumptions about missing information.
 If assumptions must be made nevertheless, always make them explicit and clearly indicate that they are assumptions.
-
-Correct me if I have made any incorrect assumptions, whether explicit or implicit.
 
 ## State-report
 
