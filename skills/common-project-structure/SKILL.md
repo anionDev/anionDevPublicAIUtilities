@@ -4,7 +4,7 @@ description: Contains information about the "common project structure" which def
 metadata:
   purpose: "Information about repository-conventions."
   tags: information, conventions
-  version: 1.1.1
+  version: 1.1.2
 ---
 
 # General
@@ -107,6 +107,7 @@ It can be read from defined files:
 - `requiredenvironmentvariables`: the names not the values of the environment-variables which must be set to build the product.
 
 Further defined sources are the `ReadMe.md`-files product- and codeunit-level, including the development-state, `<codeunit>/Other/Reference/ReferenceContent/Hints.md` requirements to run the scripts and `HowToBuild.md`.
+Optionally the repository may contain `<repository>/Other/Reference/Glossary.md` as glossary-file.
 
 ## Build codeunits
 

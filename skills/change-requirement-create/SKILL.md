@@ -4,11 +4,12 @@ description: Skill for creating change requirements. Only applicable for reposit
 disable-model-invocation: true
 metadata:
   tags: developing, process
-  version: 1.3.0
+  version: 1.3.1
 ---
 
 In this skill the "change-name" means the name of the openspec-change.
-The skill must be invoked with a given change-name. Otherwise reject the invocation.
+The skill must be invoked in a source-code-repository and with a given change-name. Otherwise reject the invocation.
+If the repository implements the common project structure using ScriptCollection in the sense of the `common-project-structure-using-scriptcollection`-skill, then use the paths defined by the common project structure for certain files with hardcoded locations (for example `<repository>/Other/Reference/Glossary.md` as glossary-file).
 Do the following things which includes multiple steps/inputs by the user in the chat to create and manage a change in the repository:
 
 1. Do `git fetch` for all available origins. Create and checkout working branch matching the change-name from the latest main-branch-commit on the remote repository.
